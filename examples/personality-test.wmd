@@ -1,0 +1,125 @@
+---
+title: Big Five Personality Assessment
+success_message: Thank you for completing the personality assessment!
+---
+
+{Introduction}
+
+< Rate each statement on a scale from **1** (Strongly Disagree) to **10** (Strongly Agree). Answer honestly — there are no right or wrong answers.
+
+### About This Test
+
+This assessment measures five core personality dimensions based on the widely-studied **Big Five** (OCEAN) model:
+
+- **Openness** — curiosity, creativity, and willingness to try new things
+- **Conscientiousness** — organization, discipline, and goal-directed behavior
+- **Extraversion** — sociability, energy, and comfort in group settings
+- **Agreeableness** — empathy, cooperation, and trust in others
+- **Emotional Stability** — resilience, calmness, and stress management
+
+> **Note:** This is a simplified demonstration. It is not a clinically validated instrument.
+
+{Openness to Experience}
+
+< How open are you to new ideas, creativity, and unconventional thinking?
+
+[radio: x1] I enjoy trying new and unfamiliar activities *
+  - V1 | 1
+  - V2 | 2
+  - V3 | 3
+  - V4 | 4
+  - V5 | 5
+  - V6 | 6
+  - V7 | 7
+  - V8 | 8
+  - V9 | 9
+  - V10 | 10
+[radio: x1] I enjoy trying new and unfamiliar activities *
+  - V1 | 1
+  - V2 | 2
+  - V3 | 3
+  - V4 | 4
+  - V5 | 5
+  - V6 | 6
+  - V7 | 7
+  - V8 | 8
+  - V9 | 9
+  - V10 | 10
+
+[radio: x2] I enjoy trying new and unfamiliar activities *
+  - V1sd09asd0a9s0d9as0d9as0d sada | 1
+  - V2dsadsadasdasdasd lkdalsdk | 2
+  - V3 dasdkasld jasldklsakd lkl | 3
+
+[number(min=1, max=10, placeholder="1-10"): o1] I enjoy trying new and unfamiliar activities *
+[number(min=1, max=10, placeholder="1-10"): o2] I am fascinated by art, music, or literature *
+[number(min=1, max=10, placeholder="1-10"): o3] I prefer variety over routine in my daily life *
+[number(min=1, max=10, placeholder="1-10"): o4] I often think about abstract or philosophical ideas *
+
+{Conscientiousness}
+
+< How organized, disciplined, and goal-oriented are you?
+
+[number(min=1, max=10, placeholder="1-10"): c1] I keep my belongings and workspace well organized *
+[number(min=1, max=10, placeholder="1-10"): c2] I set clear goals and work steadily toward them *
+[number(min=1, max=10, placeholder="1-10"): c3] I pay close attention to details in my work *
+[number(min=1, max=10, placeholder="1-10"): c4] I finish tasks on time and follow through on commitments *
+
+{Extraversion}
+
+< How energized are you by social interaction and group activities?
+
+[number(min=1, max=10, placeholder="1-10"): e1] I feel energized after spending time with a group of people *
+[number(min=1, max=10, placeholder="1-10"): e2] I am usually the one to start conversations with strangers *
+[number(min=1, max=10, placeholder="1-10"): e3] I enjoy being the center of attention at social events *
+[number(min=1, max=10, placeholder="1-10"): e4] I prefer collaborative work over working alone *
+
+{Agreeableness}
+
+< How much do you value cooperation, empathy, and harmony with others?
+
+[number(min=1, max=10, placeholder="1-10"): a1] I go out of my way to help others, even at a personal cost *
+[number(min=1, max=10, placeholder="1-10"): a2] I trust that most people have good intentions *
+[number(min=1, max=10, placeholder="1-10"): a3] I avoid arguments and try to find common ground *
+[number(min=1, max=10, placeholder="1-10"): a4] I feel genuine concern when I see someone struggling *
+
+{Emotional Stability}
+
+< How well do you handle stress, setbacks, and emotional pressure?
+
+[number(min=1, max=10, placeholder="1-10"): s1] I stay calm and collected under pressure *
+[number(min=1, max=10, placeholder="1-10"): s2] I bounce back quickly after a disappointment *
+[number(min=1, max=10, placeholder="1-10"): s3] I rarely feel anxious or overwhelmed by daily challenges *
+[number(min=1, max=10, placeholder="1-10"): s4] My mood stays consistent throughout the day *
+
+{Your Results}
+
+< Your personality profile based on your responses. Each trait is shown as a **percentage of the maximum possible score**.
+
+[formula(decimals=1): openness_pct] Openness (%) = round((o1 + o2 + o3 + o4) / 40 * 100, 1)
+[formula(decimals=1): conscientiousness_pct] Conscientiousness (%) = round((c1 + c2 + c3 + c4) / 40 * 100, 1)
+[formula(decimals=1): extraversion_pct] Extraversion (%) = round((e1 + e2 + e3 + e4) / 40 * 100, 1)
+[formula(decimals=1): agreeableness_pct] Agreeableness (%) = round((a1 + a2 + a3 + a4) / 40 * 100, 1)
+[formula(decimals=1): stability_pct] Emotional Stability (%) = round((s1 + s2 + s3 + s4) / 40 * 100, 1)
+
+@chart{
+  type: stack;
+  title: Your Personality Profile (%);
+  ystart: 0;
+  x=[1, 2, 3, 4, 5];
+  y[Openness]=openness_pct * max(0, 1 - abs(x - 1));
+  y[Conscientiousness]=conscientiousness_pct * max(0, 1 - abs(x - 2));
+  y[Extraversion]=extraversion_pct * max(0, 1 - abs(x - 3));
+  y[Agreeableness]=agreeableness_pct * max(0, 1 - abs(x - 4));
+  y[Stability]=stability_pct * max(0, 1 - abs(x - 5))
+}
+
+| Trait | Score | Interpretation |
+|-------|:-----:|----------------|
+| Openness | [plain: openness_pct]% | High = creative and curious, Low = practical and conventional |
+| Conscientiousness | [plain: conscientiousness_pct]% | High = organized and disciplined, Low = flexible and spontaneous |
+| Extraversion | [plain: extraversion_pct]% | High = outgoing and energetic, Low = reserved and independent |
+| Agreeableness | [plain: agreeableness_pct]% | High = cooperative and trusting, Low = competitive and skeptical |
+| Stability | [plain: stability_pct]% | High = calm and resilient, Low = sensitive and reactive |
+
+[formula(decimals=1): overall_pct] Overall Score (%) = round((openness_pct + conscientiousness_pct + extraversion_pct + agreeableness_pct + stability_pct) / 5, 1)
